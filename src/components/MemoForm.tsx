@@ -1,12 +1,17 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import MDEditor from '@uiw/react-md-editor'
 import {
   Memo,
   MemoFormData,
   MEMO_CATEGORIES,
   DEFAULT_CATEGORIES,
 } from '@/types/memo'
+
+// MDEditor 스타일을 위한 CSS 임포트
+import '@uiw/react-md-editor/markdown-editor.css'
+import '@uiw/react-markdown-preview/markdown.css'
 
 interface MemoFormProps {
   isOpen: boolean
@@ -168,28 +173,38 @@ export default function MemoForm({
               </select>
             </div>
 
-            {/* 내용 */}
+            {/* 내용 - 마크다운 편집기 */}
             <div>
               <label
                 htmlFor="content"
                 className="block text-sm font-medium text-gray-700 mb-2"
               >
-                내용 *
+                내용 * (마크다운 지원)
               </label>
-              <textarea
-                id="content"
-                value={formData.content}
-                onChange={e =>
-                  setFormData(prev => ({
-                    ...prev,
-                    content: e.target.value,
-                  }))
-                }
-                className="placeholder-gray-400 text-gray-400 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"
-                placeholder="메모 내용을 입력하세요"
-                rows={8}
-                required
-              />
+              <div className="border border-gray-300 rounded-lg overflow-hidden">
+                <MDEditor
+                  value={formData.content}
+                  onChange={(val) =>
+                    setFormData(prev => ({
+                      ...prev,
+                      content: val || '',
+                    }))
+                  }
+                  data-color-mode="light"
+                  preview="live"
+                  height={350}
+                  visibleDragBar={false}
+                  hideToolbar={false}
+                  textareaProps={{
+                    placeholder: '메모 내용을 마크다운 형식으로 입력하세요...\n\n# 헤딩 1\n## 헤딩 2\n**굵은 글씨**\n*기울임*\n- 목록 항목\n```\n코드 블록\n```',
+                    style: {
+                      fontSize: 14,
+                      lineHeight: 1.6,
+                      fontFamily: 'ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace',
+                    },
+                  }}
+                />
+              </div>
             </div>
 
             {/* 태그 */}

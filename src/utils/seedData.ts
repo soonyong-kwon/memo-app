@@ -54,6 +54,16 @@ export const sampleMemos: Memo[] = [
   },
   {
     id: '6',
+    title: '마크다운 사용법 가이드',
+    content:
+      '# 마크다운 문법 가이드\n\n## 제목 (Headers)\n```\n# H1 제목\n## H2 제목\n### H3 제목\n```\n\n## 텍스트 스타일\n- **굵은 글씨**\n- *기울임체*\n- ~~취소선~~\n- `인라인 코드`\n\n## 목록\n### 순서 없는 목록\n- 항목 1\n- 항목 2\n  - 하위 항목\n  - 하위 항목\n\n### 순서 있는 목록\n1. 첫 번째\n2. 두 번째\n3. 세 번째\n\n## 링크와 이미지\n[링크 텍스트](https://example.com)\n\n## 코드 블록\n```javascript\nfunction hello() {\n  console.log("Hello, World!");\n}\n```\n\n## 인용문\n> 이것은 인용문입니다.\n> 여러 줄로 작성할 수 있습니다.\n\n## 표\n| 이름 | 나이 | 직업 |\n|------|------|------|\n| 홍길동 | 25 | 개발자 |\n| 김영희 | 30 | 디자이너 |',
+    category: 'study',
+    tags: ['마크다운', '문법', '가이드'],
+    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1일 전
+    updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: '7',
     title: '성능 최적화 아이디어',
     content:
       '웹 애플리케이션 성능 최적화 방법들:\n\n프론트엔드:\n- 이미지 최적화 (WebP, lazy loading)\n- 코드 스플리팅\n- 번들 크기 최적화\n- 캐싱 전략\n\n백엔드:\n- 데이터베이스 쿼리 최적화\n- CDN 활용\n- 서버 사이드 렌더링\n- API 응답 캐싱\n\n모니터링:\n- Core Web Vitals 측정\n- 성능 예산 설정',
